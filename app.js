@@ -84,9 +84,7 @@ const rememberSigChk = document.getElementById("rememberSigChk");
 const clearUploadedSigBtn = document.getElementById("clearUploadedSigBtn");
 const previewSignImg = document.getElementById("previewSignImg");
 
-const jpgSizeMode = document.getElementById("jpgSizeMode");
 const downloadJpgBtn = document.getElementById("downloadJpgBtn");
-const printPdfBtn = document.getElementById("printPdfBtn");
 const declarationSheet = document.getElementById("declarationSheet");
 
 let lastParsedMeta = null;
@@ -378,10 +376,8 @@ async function generateAndDownloadJpg() {
   );
 
   try {
-    const mode = jpgSizeMode.value;
-    const targetScale = mode === "100kb" ? 1.8 : 2.2;
     const rawCanvas = await window.html2canvas(declarationSheet, {
-      scale: targetScale,
+      scale: 2.0,
       useCORS: true,
       backgroundColor: "#ffffff",
       windowWidth: 1200,
@@ -393,14 +389,14 @@ async function generateAndDownloadJpg() {
       },
     });
 
-    const limitBytes =
-      mode === "100kb" ? 100 * 1024 : mode === "200kb" ? 200 * 1024 : Infinity;
+    // Always produce <= 100 KB (98,000 bytes safe margin for both decimal & binary KB checks)
+    const limitBytes = 98000;
 
     let workingCanvas = rawCanvas;
-    let blob = await canvasToJpegBlob(workingCanvas, 0.92);
+    let blob = await canvasToJpegBlob(workingCanvas, 0.90);
 
-    if (limitBytes < Infinity && blob && blob.size > limitBytes) {
-      const qualities = [0.82, 0.72, 0.62, 0.52, 0.42, 0.34];
+    if (blob && blob.size > limitBytes) {
+      const qualities = [0.84, 0.78, 0.72, 0.65, 0.58, 0.50, 0.42, 0.34];
       for (const q of qualities) {
         blob = await canvasToJpegBlob(workingCanvas, q);
         if (blob && blob.size <= limitBytes) break;
@@ -408,10 +404,10 @@ async function generateAndDownloadJpg() {
       let scaleStep = 0;
       while (blob && blob.size > limitBytes && scaleStep < 3) {
         scaleStep += 1;
-        workingCanvas = await downscaleCanvas(workingCanvas, 0.8);
-        blob = await canvasToJpegBlob(workingCanvas, 0.65);
+        workingCanvas = await downscaleCanvas(workingCanvas, 0.82);
+        blob = await canvasToJpegBlob(workingCanvas, 0.68);
         if (blob && blob.size > limitBytes) {
-          blob = await canvasToJpegBlob(workingCanvas, 0.45);
+          blob = await canvasToJpegBlob(workingCanvas, 0.48);
         }
       }
     }
@@ -659,7 +655,6 @@ function wireEvents() {
 
   // Exports
   downloadJpgBtn.addEventListener("click", generateAndDownloadJpg);
-  printPdfBtn.addEventListener("click", () => window.print());
 }
 
 initSignaturePad();

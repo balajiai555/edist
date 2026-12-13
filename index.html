@@ -17,7 +17,7 @@
         <div class="brand-badge">घो</div>
         <div>
           <h1>स्वप्रमाणित घोषणा - पत्र जनरेटर</h1>
-          <p>UP e-District HTML / PDF Upload → Auto-Fill → Sign → Download JPG / PDF</p>
+          <p>UP e-District HTML / PDF Upload → Auto-Fill → Sign → Download JPG (&le; 100 KB)</p>
         </div>
       </div>
       <div class="topbar-badges">
@@ -209,15 +209,10 @@
       <div class="export-bar no-print">
         <div class="export-left">
           <span class="preview-label">Live Preview</span>
-          <select id="jpgSizeMode" class="mini-select" title="JPG file size preset">
-            <option value="auto">Standard JPG (Crisp)</option>
-            <option value="100kb">Compact JPG (&le; 100 KB)</option>
-            <option value="200kb">Medium JPG (&le; 200 KB)</option>
-          </select>
+          <span class="pill-badge" style="background:#eff6ff;color:#1e40af;border-color:#bfdbfe;">JPG Format (&le; 100 KB)</span>
         </div>
         <div class="export-actions">
-          <button type="button" class="btn btn-success" id="downloadJpgBtn">⬇️ Download JPG</button>
-          <button type="button" class="btn btn-dark" id="printPdfBtn">🖨️ Print / PDF</button>
+          <button type="button" class="btn btn-success" id="downloadJpgBtn">⬇️ Download JPG (&le; 100 KB)</button>
         </div>
       </div>
       <div class="status-banner no-print" id="exportStatus" role="status" aria-live="polite"></div>
