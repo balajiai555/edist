@@ -39,20 +39,20 @@ const FIELD_LABELS = {
 };
 
 const DEMO_DATA = {
-  name: "डेमो",
+  name: "Balaji Cyber World",
   relation: "पुत्र/पुत्री पति",
-  fname: "डेमो कुमार",
-  mname: "डेमो देवी",
-  dob: "27/05/2006",
-  business: "मजदूरी",
-  placeofbirth: "मोहद्दीपुर",
-  cast: "पिछड़ी",
-  subcast: "कुमार",
-  niwas: "मोहद्दीपुर",
-  thana: "मोहद्दीपुर",
-  tehsil: "गोरखपुर",
-  district: "गोरखपुर",
-  address: "गोरखपुर",
+  fname: "Balaji AI Lab",
+  mname: "डेमो केंद्र",
+  dob: "01/01/2000",
+  business: "वेब व ऑटोमेशन सेवा",
+  placeofbirth: "बोदरवार",
+  cast: "सामान्य",
+  subcast: "डेमो",
+  niwas: "बोदरवार",
+  thana: "कप्तानगंज",
+  tehsil: "कप्तानगंज",
+  district: "कुशीनगर",
+  address: "बोदरवार, कप्तानगंज, कुशीनगर",
 };
 
 // Elements

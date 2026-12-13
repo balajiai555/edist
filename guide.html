@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>e-District फॉर्म कैसे सेव और अपलोड करें | Guide</title>
+  <meta name="description" content="Step-by-step illustrated guide to save your UP e-District form preview (Ctrl+S or Right-click Save as / PDF) and auto-fill your Self-Declaration (स्वप्रमाणित घोषणा-पत्र).">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+  <style>
+    .guide-wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 24px 18px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .guide-hero {
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+      color: #fff;
+      border-radius: 14px;
+      padding: 22px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      box-shadow: 0 8px 24px rgba(30, 58, 138, 0.16);
+    }
+    .guide-hero h2 {
+      margin: 0 0 6px;
+      font-size: 21px;
+    }
+    .guide-hero p {
+      margin: 0;
+      font-size: 13.5px;
+      color: #dbeafe;
+      max-width: 680px;
+    }
+    .back-btn {
+      background: #fff;
+      color: #1e3a8a;
+      text-decoration: none;
+      padding: 9px 16px;
+      border-radius: 8px;
+      font-size: 13.5px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .back-btn:hover { background: #eff6ff; }
+
+    .step-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 22px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+      display: grid;
+      grid-template-columns: minmax(260px, 1fr) minmax(300px, 1.15fr);
+      gap: 22px;
+      align-items: center;
+    }
+    .step-num {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #dbeafe;
+      color: #1d4ed8;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .step-info h3 {
+      margin: 0 0 8px;
+      font-size: 17px;
+      color: #0f172a;
+    }
+    .step-info p,
+    .step-info li {
+      font-size: 13.5px;
+      color: #334155;
+      line-height: 1.65;
+    }
+    .step-info ul {
+      margin: 8px 0 0;
+      padding-left: 18px;
+    }
+    .kbd-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin: 6px 0;
+    }
+    kbd {
+      display: inline-block;
+      padding: 4px 10px;
+      font-size: 12.5px;
+      font-weight: 700;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      color: #0f172a;
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      border-bottom-width: 3px;
+      border-radius: 6px;
+    }
+    .tip-box {
+      margin-top: 10px;
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      color: #065f46;
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 12.5px;
+    }
+
+    /* Anonymized Mockups */
+    .browser-mock {
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #fff;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.08);
+    }
+    .browser-bar {
+      background: #1e293b;
+      padding: 7px 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .dots { display: flex; gap: 4px; }
+    .dots i {
+      width: 8px; height: 8px; border-radius: 50%; display: block;
+      background: #64748b;
+    }
+    .url-pill {
+      flex: 1;
+      background: #0f172a;
+      color: #93c5fd;
+      font-size: 11px;
+      padding: 3px 9px;
+      border-radius: 5px;
+      font-family: ui-monospace, monospace;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .edist-mock-body {
+      padding: 12px;
+      background: #f8fafc;
+      position: relative;
+    }
+    .edist-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #fff;
+      font-size: 11px;
+    }
+    .edist-table th {
+      background: #d1d5db;
+      border: 1px solid #64748b;
+      padding: 5px;
+      text-align: center;
+      font-size: 12px;
+    }
+    .edist-table td {
+      border: 1px solid #94a3b8;
+      padding: 4px 7px;
+      color: #1e293b;
+    }
+    .mock-red {
+      color: #dc2626;
+      font-weight: 700;
+      font-size: 10.5px;
+    }
+    .avatar-placeholder {
+      width: 58px;
+      height: 68px;
+      border: 1px solid #94a3b8;
+      background: #e2e8f0;
+      display: grid;
+      place-items: center;
+      margin-left: auto;
+      border-radius: 3px;
+    }
+    .mock-actions-bar {
+      margin-top: 8px;
+      background: #e2e8f0;
+      border: 1px solid #94a3b8;
+      padding: 6px 8px;
+      display: flex;
+      justify-content: flex-end;
+      gap: 6px;
+      font-size: 10px;
+    }
+    .mock-btn {
+      background: #f8fafc;
+      border: 1px solid #64748b;
+      padding: 2px 6px;
+      border-radius: 2px;
+    }
+
+    /* Right-click context menu & Save dialog mockup */
+    .save-visual {
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 14px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .ctx-menu {
+      background: #fff;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 6px 0;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.12);
+      font-size: 12px;
+    }
+    .ctx-item {
+      padding: 6px 12px;
+      color: #475569;
+      display: flex;
+      justify-content: space-between;
+    }
+    .ctx-item.active {
+      background: #2563eb;
+      color: #fff;
+      font-weight: 700;
+    }
+    .save-dialog {
+      background: #fff;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 10px 12px;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.1);
+      font-size: 11.5px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .save-field {
+      border: 1px solid #cbd5e1;
+      border-radius: 5px;
+      padding: 4px 8px;
+      background: #f8fafc;
+      font-size: 11px;
+    }
+    .save-field.highlight {
+      border-color: #2563eb;
+      background: #eff6ff;
+      color: #1e3a8a;
+      font-weight: 700;
+    }
+
+    /* Step 3 & 4 mock */
+    .flow-mock {
+      background: #eff6ff;
+      border: 1.5px dashed #3b82f6;
+      border-radius: 10px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .flow-badge {
+      background: #dcfce7;
+      color: #166534;
+      border-radius: 6px;
+      padding: 7px 10px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .flow-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 11.5px;
+    }
+    .flow-chips span {
+      background: #fff;
+      border: 1px solid #cbd5e1;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    @media (max-width: 820px) {
+      .step-card { grid-template-columns: 1fr; }
+      .save-visual { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-badge">घो</div>
+        <div>
+          <h1>स्वप्रमाणित घोषणा - पत्र गाइड</h1>
+          <p>e-District से फॉर्म सेव करके Auto-Fill करने का आसान तरीका</p>
+        </div>
+      </div>
+      <div class="topbar-badges">
+        <a href="./index.html" class="nav-guide-btn">← वापस AutoFill पर जाएँ</a>
+        <span class="pill-badge">🔒 कोई भी डेटा सर्वर पर नहीं जाता</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="guide-wrap">
+    <section class="guide-hero">
+      <div>
+        <h2>सिर्फ 30 सेकंड में बिना टाइप किए घोषणा-पत्र तैयार करें</h2>
+        <p>
+          e-District UP पर <strong>निवास, जाति या आय</strong> का फॉर्म भरने के बाद Preview पेज को सेव करें
+          और हमारी साइट पर अपलोड करें — आपका घोषणा-पत्र तुरंत भर जाएगा।
+        </p>
+      </div>
+      <a href="./index.html" class="back-btn">अभी अपलोड करें →</a>
+    </section>
+
+    <!-- STEP 1 -->
+    <article class="step-card">
+      <div class="step-info">
+        <span class="step-num">STEP 1</span>
+        <h3>e-District पर फॉर्म भरकर Preview पेज पर आएँ</h3>
+        <p>
+          e-District पोर्टल पर आवेदक का पूरा विवरण भरकर <strong>दर्ज करें</strong> दबाने पर आपको
+          आवेदन का <strong>Preview पेज</strong> दिखाई देता है (जहाँ नीचे <code>--दर्ज करें--</code> और
+          <code>--आवेदन संशोधित करें--</code> बटन होते हैं)।
+        </p>
+        <ul>
+          <li>यह तरीका <strong>आय, जाति और निवास</strong> तीनों फॉर्म पर काम करता है।</li>
+          <li>अंतिम सबमिट से पहले या बाद में Preview पेज से विवरण निकाला जा सकता है।</li>
+        </ul>
+      </div>
+
+      <div class="browser-mock" aria-label="Anonymized e-District Preview Mockup">
+        <div class="browser-bar">
+          <div class="dots"><i></i><i></i><i></i></div>
+          <div class="url-pill">https://edistrict.up.gov.in/edistrict/certificate/.../DisplayCert.aspx</div>
+        </div>
+        <div class="edist-mock-body">
+          <table class="edist-table">
+            <thead>
+              <tr><th colspan="2">आय / जाति / निवास प्रमाण-पत्र हेतु आवेदन-पत्र (उदाहरण)</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>
+                  <strong>आवेदन संख्या:</strong> ************000<br>
+                  <strong>प्रार्थी का नाम:</strong> आवेदक नाम / Demo Name<br>
+                  <strong>पिता / पति का नाम:</strong> अभिभावक का नाम<br>
+                  <strong>माता का नाम:</strong> माता का नाम<br>
+                  <span class="mock-red">आवेदन अभी तक अग्रेशित नहीं किया गया है...</span>
+                </td>
+                <td style="width:80px;">
+                  <div class="avatar-placeholder" title="Placeholder Avatar">
+                    <svg width="34" height="34" viewBox="0 0 24 24" fill="#94a3b8" aria-hidden="true">
+                      <circle cx="12" cy="8" r="4"></circle>
+                      <path d="M4 20c0-4 3.6-6 8-6s8 2 8 6"></path>
+                    </svg>
+                  </div>
+                </td>
+              </tr>
+              <tr><td>ग्राम / मोहल्ला</td><td>उदाहरण ग्राम, पोस्ट - बोदरवार</td></tr>
+              <tr><td>तहसील / जनपद</td><td>कप्तानगंज / कुशीनगर</td></tr>
+              <tr><td>व्यवसाय / श्रेणी</td><td>कृषि / सामान्य (उदाहरण)</td></tr>
+            </tbody>
+          </table>
+          <div class="mock-actions-bar">
+            <span class="mock-btn">--दर्ज करें--</span>
+            <span class="mock-btn">--आवेदन संशोधित करें--</span>
+            <span class="mock-btn">वापस</span>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- STEP 2 -->
+    <article class="step-card">
+      <div class="step-info">
+        <span class="step-num">STEP 2</span>
+        <h3>पेज को सेव करें (Ctrl + S या Right Click → Save as...)</h3>
+        <p>Preview पेज पर रहते हुए नीचे दिए गए दो में से कोई एक तरीका अपनाएँ:</p>
+        <ul>
+          <li>
+            <strong>तरीका 1 (सबसे तेज़ — 100% सटीक):</strong><br>
+            कीबोर्ड पर <span class="kbd-row"><kbd>Ctrl</kbd> + <kbd>S</kbd></span> दबाएँ या पेज पर
+            <strong>Right Click → Save as...</strong> चुनें। फ़ाइल को <strong>Webpage, Complete (.html)</strong>
+            या <strong>Single File (.mhtml)</strong> के रूप में सेव करें।
+          </li>
+          <li>
+            <strong>तरीका 2 (PDF से):</strong><br>
+            <span class="kbd-row"><kbd>Ctrl</kbd> + <kbd>P</kbd></span> दबाकर <strong>Save as PDF</strong> चुनें और <code>.pdf</code> सेव करें।
+          </li>
+        </ul>
+        <div class="tip-box">
+          💡 <strong>सुझाव:</strong> <code>Ctrl + S (.html)</code> से सेव करने पर हिंदी के सभी शब्द बिना OCR के 1 सेकंड में 100% सही निकलते हैं।
+        </div>
+      </div>
+
+      <div class="save-visual" aria-label="Save Webpage Visual Guide">
+        <div class="ctx-menu">
+          <div class="ctx-item"><span>Back</span><span>Alt+Left</span></div>
+          <div class="ctx-item"><span>Reload</span><span>Ctrl+R</span></div>
+          <div class="ctx-item active"><span>Save as...</span><span>Ctrl+S</span></div>
+          <div class="ctx-item"><span>Print... (PDF)</span><span>Ctrl+P</span></div>
+          <div class="ctx-item"><span>Inspect</span><span>Ctrl+Shift+I</span></div>
+        </div>
+        <div class="save-dialog">
+          <strong style="color:#0f172a;">Save As Dialog</strong>
+          <div>
+            <div style="color:#64748b;font-size:10.5px;">File name:</div>
+            <div class="save-field">applicant_form.html</div>
+          </div>
+          <div>
+            <div style="color:#64748b;font-size:10.5px;">Save as type:</div>
+            <div class="save-field highlight">Webpage, Complete (*.html) ✓</div>
+          </div>
+          <div style="text-align:right;">
+            <span style="background:#2563eb;color:#fff;padding:3px 10px;border-radius:4px;font-weight:600;">Save</span>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- STEP 3 & 4 -->
+    <article class="step-card">
+      <div class="step-info">
+        <span class="step-num">STEP 3 &amp; 4</span>
+        <h3>हमारी साइट पर अपलोड करें, साइन करें और ≤ 100 KB JPG डाउनलोड करें</h3>
+        <ul>
+          <li><strong>Step 3:</strong> <a href="./index.html" style="color:#1d4ed8;font-weight:600;">घोषणा-पत्र जनरेटर</a> पर आकर सेव की गई <code>.html</code> या <code>.pdf</code> फ़ाइल ड्रॉप/सेलेक्ट करें।</li>
+          <li><strong>Step 4:</strong> जो 1–3 फ़ील्ड फॉर्म में नहीं हैं (जैसे <em>व्यवसाय, जाति, उप-जाति</em>), उन्हें 1-click बटन से चुनें या टाइप करें।</li>
+          <li><strong>Step 5:</strong> नीचे आवेदक का हस्ताक्षर Draw या Upload करें और <strong>⬇️ Download JPG (≤ 100 KB)</strong> दबाएँ — तैयार फ़ाइल सीधे e-District पर अपलोड करें!</li>
+        </ul>
+      </div>
+
+      <div class="flow-mock">
+        <div style="font-weight:700;color:#1e3a8a;font-size:13px;">📄 1. सेव की गई .html / .pdf फ़ाइल यहाँ डालें</div>
+        <div class="flow-badge">✅ सभी उपलब्ध हिंदी फ़ील्ड अपने-आप भर गए!</div>
+        <div class="flow-chips">
+          <span>व्यवसाय: गृहणी / कृषि / मजदूरी</span>
+          <span>जाति: सामान्य / पिछड़ी / SC / ST</span>
+          <span>✍️ Draw / Upload Signature</span>
+        </div>
+        <div style="display:flex;justify-content:flex-end;">
+          <span style="background:#15803d;color:#fff;padding:6px 12px;border-radius:6px;font-size:12px;font-weight:700;">
+            ⬇️ Download JPG (≤ 100 KB)
+          </span>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-promo">
+      <div class="promo-copy">
+        <span class="promo-tag">⚡ Balaji AI Lab • Web Development &amp; Automation Software</span>
+        <h3>अपने बिज़नेस, शॉप या CSC सेंटर के लिए वेबसाइट, सॉफ्टवेयर या ऑटोमेशन बनवाएँ</h3>
+        <p>
+          क्या आप भी मैन्युअल टाइपिंग से बचना चाहते हैं? <strong>balajiailab.com</strong> पर हम बनाते हैं
+          तेज़ वेबसाइट्स, कस्टम बिलिंग व मैनेजमेंट सॉफ्टवेयर, वेब ऐप्स और AI वर्कफ़्लो ऑटोमेशन टूल्स —
+          ताकि आपका रोज़ का काम मिनटों में ऑटोमैटिक हो सके।
+        </p>
+        <div class="promo-pills">
+          <span>🌐 वेबसाइट डेवलपमेंट</span>
+          <span>🤖 AI व फॉर्म ऑटोमेशन</span>
+          <span>🧾 कस्टम सॉफ्टवेयर</span>
+          <span>📱 वेब व मोबाइल ऐप्स</span>
+        </div>
+      </div>
+      <div class="promo-cta">
+        <a href="https://www.balajiailab.com/" target="_blank" rel="noopener noreferrer" class="btn btn-primary promo-btn">
+          balajiailab.com पर जाएँ →
+        </a>
+      </div>
+    </div>
+    <div class="footer-credit">
+      Developed &amp; Designed at <a href="https://www.balajiailab.com/" target="_blank" rel="noopener noreferrer">balajiailab.com</a>
+    </div>
+  </footer>
+</body>
+</html>
