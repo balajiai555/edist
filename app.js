@@ -64,7 +64,6 @@ const exportStatus = document.getElementById("exportStatus");
 const demoBtn = document.getElementById("demoBtn");
 const clearAllBtn = document.getElementById("clearAllBtn");
 const inkSelect = document.getElementById("inkSelect");
-const certHeaderSelect = document.getElementById("f_certHeader");
 const relationSelect = document.getElementById("f_relation");
 const dateInput = document.getElementById("f_date");
 
@@ -133,7 +132,6 @@ function syncAllToPreview() {
     syncFieldToPreview(key);
   }
   syncFieldToPreview("date");
-  document.getElementById("p_certHeader").textContent = certHeaderSelect.value;
   document.getElementById("p_relation").textContent = relationSelect.value;
 }
 
@@ -390,11 +388,7 @@ async function generateAndDownloadJpg() {
       onclone: (clonedDoc) => {
         const clonedSheet = clonedDoc.getElementById("declarationSheet");
         if (clonedSheet) {
-          clonedSheet.style.width = "820px";
-          clonedSheet.style.maxWidth = "820px";
-          clonedSheet.style.padding = "46px 52px 54px";
-          clonedSheet.style.boxShadow = "none";
-          clonedSheet.style.borderRadius = "0";
+          clonedSheet.classList.add("export-render");
         }
       },
     });
@@ -490,7 +484,6 @@ function wireEvents() {
     });
   }
 
-  certHeaderSelect.addEventListener("change", syncAllToPreview);
   relationSelect.addEventListener("change", syncAllToPreview);
   inkSelect.addEventListener("change", () => setInkColor(inkSelect.value));
 

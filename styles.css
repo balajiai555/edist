@@ -88,7 +88,7 @@ body {
   margin: 0 auto;
   padding: 18px;
   display: grid;
-  grid-template-columns: minmax(340px, 500px) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 60fr) minmax(320px, 40fr);
   gap: 20px;
   align-items: start;
 }
@@ -491,7 +491,7 @@ body {
 .sheet-stage {
   background: #dbe3ee;
   border-radius: 12px;
-  padding: 18px;
+  padding: 12px;
   overflow-x: auto;
 }
 
@@ -501,7 +501,7 @@ body {
   margin: 0 auto;
   background: #ffffff;
   color: #111111;
-  padding: 46px 52px 54px;
+  padding: 24px 26px 28px;
   border-radius: 4px;
   box-shadow: 0 10px 30px rgba(15, 23, 42, 0.14);
   font-family: "Noto Sans Devanagari", "Nirmala UI", "Mangal", sans-serif;
@@ -510,35 +510,35 @@ body {
 .decl-title {
   margin: 0;
   text-align: center;
-  font-size: 24px;
+  font-size: 18px;
   font-weight: 700;
   text-decoration: underline;
-  text-underline-offset: 6px;
+  text-underline-offset: 5px;
   letter-spacing: 0.2px;
 }
 
 .decl-subtitle {
-  margin: 10px 0 28px;
+  margin: 7px 0 16px;
   text-align: center;
-  font-size: 18px;
+  font-size: 13.5px;
   font-weight: 600;
 }
 
 .decl-body {
   margin: 0;
-  font-size: 16.5px;
-  line-height: 2.35;
+  font-size: 12.8px;
+  line-height: 2.05;
   text-align: justify;
 }
 
 .blank {
   display: inline-block;
-  min-width: 96px;
-  padding: 0 8px;
-  margin: 0 3px;
+  min-width: 66px;
+  padding: 0 5px;
+  margin: 0 2px;
   border-bottom: 1.5px dotted #1f2937;
   text-align: center;
-  line-height: 1.35;
+  line-height: 1.3;
   vertical-align: baseline;
   font-weight: 600;
 }
@@ -549,32 +549,32 @@ body {
 }
 
 .decl-footer {
-  margin-top: 44px;
+  margin-top: 26px;
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 24px;
+  gap: 16px;
 }
 
 .decl-meta {
   display: flex;
   flex-direction: column;
-  gap: 22px;
-  font-size: 17px;
+  gap: 14px;
+  font-size: 13px;
 }
 
 .meta-row {
   display: flex;
   align-items: baseline;
-  gap: 8px;
+  gap: 6px;
 }
 
 .meta-row .blank {
-  min-width: 140px;
+  min-width: 100px;
 }
 
 .decl-sign-box {
-  width: 230px;
+  width: 165px;
   text-align: center;
   display: flex;
   flex-direction: column;
@@ -582,17 +582,165 @@ body {
 }
 
 .sign-heading {
-  font-size: 17px;
+  font-size: 13px;
   font-weight: 600;
-  margin-bottom: 10px;
+  margin-bottom: 6px;
 }
 
 .sign-img-slot {
-  width: 190px;
-  height: 74px;
+  width: 145px;
+  height: 54px;
   display: flex;
   align-items: center;
   justify-content: center;
+}
+
+/* Full-resolution layout applied in html2canvas clone during JPG export */
+.declaration-sheet.export-render {
+  width: 820px;
+  max-width: 820px;
+  padding: 46px 52px 54px;
+  box-shadow: none;
+  border-radius: 0;
+}
+.declaration-sheet.export-render .decl-title {
+  font-size: 24px;
+  text-underline-offset: 6px;
+}
+.declaration-sheet.export-render .decl-subtitle {
+  margin: 10px 0 28px;
+  font-size: 18px;
+}
+.declaration-sheet.export-render .decl-body {
+  font-size: 16.5px;
+  line-height: 2.35;
+}
+.declaration-sheet.export-render .blank {
+  min-width: 96px;
+  padding: 0 8px;
+  margin: 0 3px;
+  line-height: 1.35;
+}
+.declaration-sheet.export-render .decl-footer {
+  margin-top: 44px;
+  gap: 24px;
+}
+.declaration-sheet.export-render .decl-meta {
+  gap: 22px;
+  font-size: 17px;
+}
+.declaration-sheet.export-render .meta-row .blank {
+  min-width: 140px;
+}
+.declaration-sheet.export-render .decl-sign-box {
+  width: 230px;
+}
+.declaration-sheet.export-render .sign-heading {
+  font-size: 17px;
+  margin-bottom: 10px;
+}
+.declaration-sheet.export-render .sign-img-slot {
+  width: 190px;
+  height: 74px;
+}
+
+/* FOOTER & BALAJI AI LAB HINDI PROMO */
+.site-footer {
+  max-width: 1440px;
+  margin: 8px auto 0;
+  padding: 0 18px 24px;
+}
+
+.footer-promo {
+  background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+  color: #f8fafc;
+  border-radius: 14px;
+  padding: 20px 24px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.12);
+}
+
+.promo-copy {
+  flex: 1 1 520px;
+}
+
+.promo-tag {
+  display: inline-block;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #bfdbfe;
+  background: rgba(59, 130, 246, 0.22);
+  border: 1px solid rgba(147, 197, 253, 0.35);
+  padding: 3px 10px;
+  border-radius: 999px;
+  margin-bottom: 8px;
+}
+
+.promo-copy h3 {
+  margin: 0 0 6px;
+  font-size: 17px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.promo-copy p {
+  margin: 0 0 12px;
+  font-size: 13.5px;
+  color: #e2e8f0;
+  line-height: 1.6;
+}
+
+.promo-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.promo-pills span {
+  font-size: 12px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #f8fafc;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.promo-cta {
+  flex-shrink: 0;
+}
+
+.promo-btn {
+  text-decoration: none;
+  padding: 10px 18px;
+  font-size: 13.5px;
+  background: #ffffff;
+  color: #1e3a8a;
+}
+
+.promo-btn:hover {
+  background: #eff6ff;
+}
+
+.footer-credit {
+  margin-top: 12px;
+  text-align: center;
+  font-size: 13px;
+  color: #475569;
+  font-weight: 500;
+}
+
+.footer-credit a {
+  color: #1d4ed8;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.footer-credit a:hover {
+  text-decoration: underline;
 }
 
 #previewSignImg {
@@ -664,6 +812,13 @@ body {
   .declaration-sheet {
     max-width: 100%;
     box-shadow: none;
-    padding: 12px 8px;
+    padding: 16px 12px;
   }
+  .decl-title { font-size: 24px; }
+  .decl-subtitle { font-size: 18px; margin: 10px 0 26px; }
+  .decl-body { font-size: 16px; line-height: 2.3; }
+  .decl-footer { margin-top: 40px; }
+  .decl-meta { font-size: 16.5px; gap: 20px; }
+  .sign-heading { font-size: 16.5px; }
+  .sign-img-slot { width: 190px; height: 74px; }
 }
