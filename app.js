@@ -1,4 +1,4 @@
-import { extractPdfAndParse } from "./lib/pdf-reader.js";
+import { extractPdfAndParse } from "./lib/pdf-reader.js?v=20261213e";
 
 const STORAGE_KEYS = {
   rememberSig: "edist_remember_sig_v1",
