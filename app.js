@@ -1,4 +1,4 @@
-import { extractPdfAndParse } from "./lib/pdf-reader.js?v=20261213e";
+import { extractPdfAndParse } from "./lib/pdf-reader.js?v=20261213f";
 
 const STORAGE_KEYS = {
   rememberSig: "edist_remember_sig_v1",
@@ -88,6 +88,7 @@ const downloadJpgBtn = document.getElementById("downloadJpgBtn");
 const declarationSheet = document.getElementById("declarationSheet");
 
 let lastParsedMeta = null;
+let previewDemoOnly = true;
 let sigMode = "draw";
 let uploadedSigDataUrl = "";
 let signaturePad = null;
@@ -122,6 +123,10 @@ function syncFieldToPreview(key) {
   const input = getInputByKey(key);
   const preview = getPreviewByKey(key);
   if (!input || !preview) return;
+  if (previewDemoOnly && key !== "date") {
+    preview.textContent = DEMO_DATA[key] || "";
+    return;
+  }
   preview.textContent = input.value.trim();
 }
 
@@ -130,7 +135,9 @@ function syncAllToPreview() {
     syncFieldToPreview(key);
   }
   syncFieldToPreview("date");
-  document.getElementById("p_relation").textContent = relationSelect.value;
+  document.getElementById("p_relation").textContent = previewDemoOnly
+    ? DEMO_DATA.relation
+    : relationSelect.value;
 }
 
 function setFieldHighlight(input, missing) {
@@ -243,6 +250,7 @@ function readFileAsDataUrl(file) {
 }
 
 function applyParsedResult(result, usedOcr = false) {
+  previewDemoOnly = false;
   lastParsedMeta = result.meta || null;
 
   // Clear all applicant fields first so previous applicant values never linger
@@ -339,6 +347,7 @@ async function handleUploadedFile(file) {
 }
 
 function applyDemoData({ showStatusBanner = false } = {}) {
+  previewDemoOnly = false;
   for (const key of FIELD_KEYS) {
     const input = getInputByKey(key);
     if (input) {
@@ -489,6 +498,10 @@ function wireEvents() {
     const input = getInputByKey(key);
     if (!input) continue;
     input.addEventListener("input", () => {
+      if (previewDemoOnly && key !== "date") {
+        previewDemoOnly = false;
+        syncAllToPreview();
+      }
       if (input.value.trim()) {
         setFieldHighlight(input, false);
       }
@@ -496,7 +509,12 @@ function wireEvents() {
     });
   }
 
-  relationSelect.addEventListener("change", syncAllToPreview);
+  relationSelect.addEventListener("change", () => {
+    if (previewDemoOnly) {
+      previewDemoOnly = false;
+    }
+    syncAllToPreview();
+  });
   inkSelect.addEventListener("change", () => setInkColor(inkSelect.value));
 
   // Quick-fill chips
@@ -506,6 +524,10 @@ function wireEvents() {
       const val = chip.dataset.val;
       const input = getInputByKey(key);
       if (input) {
+        if (previewDemoOnly) {
+          previewDemoOnly = false;
+          syncAllToPreview();
+        }
         input.value = val;
         setFieldHighlight(input, false);
         syncFieldToPreview(key);
@@ -581,6 +603,7 @@ function wireEvents() {
   });
 
   clearAllBtn.addEventListener("click", () => {
+    previewDemoOnly = false;
     lastParsedMeta = null;
     for (const key of FIELD_KEYS) {
       const input = getInputByKey(key);
@@ -664,4 +687,4 @@ function wireEvents() {
 
 initSignaturePad();
 wireEvents();
-applyDemoData({ showStatusBanner: false });
+syncAllToPreview();
