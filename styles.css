@@ -687,6 +687,83 @@ body {
   height: 74px;
 }
 
+/* CO-BRANDING & MAP EMBED CARD */
+.cobrand-card {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 20px 22px;
+  margin-bottom: 14px;
+  display: grid;
+  grid-template-columns: minmax(260px, 1fr) minmax(280px, 1.1fr);
+  gap: 20px;
+  align-items: center;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+}
+
+.cobrand-tag {
+  display: inline-block;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #1e40af;
+  background: #dbeafe;
+  padding: 3px 10px;
+  border-radius: 999px;
+  margin-bottom: 8px;
+}
+
+.cobrand-info h3 {
+  margin: 0 0 4px;
+  font-size: 17.5px;
+  color: #0f172a;
+}
+
+.cobrand-addr {
+  margin: 0 0 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #1d4ed8;
+}
+
+.cobrand-desc {
+  margin: 0 0 12px;
+  font-size: 13px;
+  color: #475569;
+  line-height: 1.55;
+}
+
+.cobrand-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.cobrand-actions a {
+  text-decoration: none;
+}
+
+.map-frame-wrap {
+  width: 100%;
+  height: 240px;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid #cbd5e1;
+  background: #e2e8f0;
+}
+
+.map-frame-wrap iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+
+@media (max-width: 820px) {
+  .cobrand-card {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* FOOTER & BALAJI AI LAB HINDI PROMO */
 .site-footer {
   max-width: 1440px;
