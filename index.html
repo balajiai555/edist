@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>स्वप्रमाणित घोषणा - पत्र | UP e-District AutoFill Generator</title>
+  <meta name="description" content="Upload UP e-District HTML or PDF forms to auto-fill Self Declaration (स्वप्रमाणित घोषणा - पत्र), sign online, and download JPG or PDF.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="topbar no-print">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-badge">घो</div>
+        <div>
+          <h1>स्वप्रमाणित घोषणा - पत्र जनरेटर</h1>
+          <p>UP e-District HTML / PDF Upload → Auto-Fill → Sign → Download JPG / PDF</p>
+        </div>
+      </div>
+      <div class="topbar-badges">
+        <span class="pill-badge">🔒 100% Client-Side (No Upload to Server)</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <!-- LEFT COLUMN: UPLOAD + FORM + SIGNATURE -->
+    <section class="editor-col no-print" aria-label="Form Controls">
+      <!-- Step 1: Auto-Fill Upload -->
+      <div class="card">
+        <div class="card-head">
+          <h2>1. e-District फॉर्म अपलोड करें (Auto-Fill)</h2>
+          <div class="head-actions">
+            <button type="button" class="btn-ghost" id="demoBtn" title="Fill demo sample">Demo</button>
+            <button type="button" class="btn-ghost btn-danger-ghost" id="clearAllBtn" title="Clear all fields">Reset</button>
+          </div>
+        </div>
+
+        <div class="dropzone" id="dropzone" tabindex="0" role="button" aria-label="Upload e-District HTML or PDF file">
+          <div class="drop-icon">📄</div>
+          <div class="drop-text">
+            <strong>e-District का Saved .html / .pdf यहाँ ड्रॉप करें या चुनें</strong>
+            <span>निवास (Domicile), आय (Income), जाति (Caste) — HTML, MHTML और PDF सपोर्टेड</span>
+          </div>
+          <button type="button" class="btn btn-primary" id="pickFormBtn">फ़ाइल चुनें (.html / .pdf)</button>
+          <input type="file" id="formFileInput" accept=".html,.htm,.mhtml,.mht,.pdf,text/html,application/pdf" hidden>
+        </div>
+
+        <div class="status-banner" id="uploadStatus" role="status" aria-live="polite"></div>
+      </div>
+
+      <!-- Step 2: Editable Fields -->
+      <div class="card">
+        <div class="card-head">
+          <h2>2. विवरण जांचें / भरें (हिंदी में)</h2>
+          <div class="ink-controls">
+            <label for="inkSelect" class="small-label">स्याही:</label>
+            <select id="inkSelect" class="mini-select">
+              <option value="#1434a4" selected>नीली (Blue Ink)</option>
+              <option value="#111827">काली (Black Ink)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-grid">
+          <div class="field-group span-2">
+            <label for="f_certHeader">प्रमाण-पत्र शीर्षक</label>
+            <select id="f_certHeader">
+              <option value="आय/जाति/निवास प्रमाण - पत्र हेतु" selected>आय/जाति/निवास प्रमाण - पत्र हेतु</option>
+              <option value="निवास प्रमाण - पत्र हेतु">निवास प्रमाण - पत्र हेतु</option>
+              <option value="आय प्रमाण - पत्र हेतु">आय प्रमाण - पत्र हेतु</option>
+              <option value="जाति प्रमाण - पत्र हेतु">जाति प्रमाण - पत्र हेतु</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label for="f_name">नाम (Name) *</label>
+            <input type="text" id="f_name" data-key="name" placeholder="उदा. सलिता देवी">
+          </div>
+
+          <div class="field-group">
+            <label for="f_relation">संबंध (Relation)</label>
+            <select id="f_relation">
+              <option value="पुत्र/पुत्री पति">पुत्र/पुत्री पति श्री</option>
+              <option value="पुत्र">पुत्र श्री</option>
+              <option value="पुत्री">पुत्री श्री</option>
+              <option value="पत्नी">पत्नी श्री</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label for="f_fname">पिता / पति का नाम *</label>
+            <input type="text" id="f_fname" data-key="fname" placeholder="पिता या पति का नाम">
+          </div>
+
+          <div class="field-group">
+            <label for="f_mname">माता का नाम *</label>
+            <input type="text" id="f_mname" data-key="mname" placeholder="माता श्रीमती का नाम">
+          </div>
+
+          <div class="field-group">
+            <label for="f_dob">जन्म तिथि (DOB)</label>
+            <input type="text" id="f_dob" data-key="dob" placeholder="DD/MM/YYYY">
+          </div>
+
+          <div class="field-group">
+            <label for="f_placeofbirth">जन्म स्थान</label>
+            <input type="text" id="f_placeofbirth" data-key="placeofbirth" placeholder="जन्म स्थान">
+          </div>
+
+          <div class="field-group span-2">
+            <label for="f_business">व्यवसाय (Business)</label>
+            <input type="text" id="f_business" data-key="business" placeholder="उदा. गृहणी / मजदूरी / कृषि">
+            <div class="chip-row">
+              <button type="button" class="chip" data-fill-key="business" data-val="गृहणी">गृहणी</button>
+              <button type="button" class="chip" data-fill-key="business" data-val="मजदूरी">मजदूरी</button>
+              <button type="button" class="chip" data-fill-key="business" data-val="कृषि">कृषि</button>
+              <button type="button" class="chip" data-fill-key="business" data-val="छात्र">छात्र</button>
+              <button type="button" class="chip" data-fill-key="business" data-val="छात्रा">छात्रा</button>
+              <button type="button" class="chip" data-fill-key="business" data-val="व्यापार">व्यापार</button>
+              <button type="button" class="chip" data-fill-key="business" data-val="नौकरी">नौकरी</button>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label for="f_cast">जाति (Caste)</label>
+            <input type="text" id="f_cast" data-key="cast" placeholder="उदा. सामान्य / पिछड़ी">
+            <div class="chip-row">
+              <button type="button" class="chip" data-fill-key="cast" data-val="सामान्य">सामान्य</button>
+              <button type="button" class="chip" data-fill-key="cast" data-val="पिछड़ी">पिछड़ी</button>
+              <button type="button" class="chip" data-fill-key="cast" data-val="अनुसूचित जाति">अनुसूचित जाति</button>
+              <button type="button" class="chip" data-fill-key="cast" data-val="अनुसूचित जनजाति">अनुसूचित जनजाति</button>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label for="f_subcast">उप-जाति (Sub Caste)</label>
+            <input type="text" id="f_subcast" data-key="subcast" placeholder="उप-जाति">
+          </div>
+
+          <div class="field-group span-2">
+            <label for="f_niwas">निवास स्थान (Residence)</label>
+            <input type="text" id="f_niwas" data-key="niwas" placeholder="ग्राम / मोहल्ला / पोस्ट">
+          </div>
+
+          <div class="field-group">
+            <label for="f_thana">थाना (Police Station)</label>
+            <input type="text" id="f_thana" data-key="thana" placeholder="थाना">
+          </div>
+
+          <div class="field-group">
+            <label for="f_tehsil">तहसील (Tehsil)</label>
+            <input type="text" id="f_tehsil" data-key="tehsil" placeholder="तहसील">
+          </div>
+
+          <div class="field-group">
+            <label for="f_district">जिला (District)</label>
+            <input type="text" id="f_district" data-key="district" placeholder="जिला">
+          </div>
+
+          <div class="field-group">
+            <div class="label-split">
+              <label for="f_address">स्थान (Place / ग्राम)</label>
+              <span class="swap-links" id="placeSwapWrap" hidden>
+                <button type="button" class="link-btn" id="useGramBtn">ग्राम</button>
+                <span>/</span>
+                <button type="button" class="link-btn" id="useDistBtn">जिला</button>
+              </span>
+            </div>
+            <input type="text" id="f_address" data-key="address" placeholder="स्थान / ग्राम">
+          </div>
+
+          <div class="field-group">
+            <label for="f_date">दिनांक (Date)</label>
+            <input type="text" id="f_date" data-key="date" placeholder="DD/MM/YYYY">
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 3: Signature -->
+      <div class="card">
+        <div class="card-head">
+          <h2>3. आवेदक के हस्ताक्षर (Signature)</h2>
+          <div class="seg-tabs" role="tablist">
+            <button type="button" class="seg-btn active" id="tabDraw" role="tab" aria-selected="true">✏️ Draw</button>
+            <button type="button" class="seg-btn" id="tabUpload" role="tab" aria-selected="false">📁 Upload Image</button>
+          </div>
+        </div>
+
+        <div id="drawSection">
+          <div class="sig-pad-wrap">
+            <canvas id="sigCanvas"></canvas>
+            <span class="sig-placeholder" id="sigPlaceholder">यहाँ हस्ताक्षर करें (माउस या टच से)</span>
+          </div>
+          <div class="sig-actions">
+            <button type="button" class="btn-ghost" id="undoSigBtn">↶ Undo</button>
+            <button type="button" class="btn-ghost btn-danger-ghost" id="clearSigBtn">🗑 Clear Signature</button>
+          </div>
+        </div>
+
+        <div id="uploadSection" hidden>
+          <div class="upload-sig-box">
+            <input type="file" id="sigFileInput" accept="image/*">
+            <label class="remember-row">
+              <input type="checkbox" id="rememberSigChk">
+              <span>इस ब्राउज़र में हस्ताक्षर इमेज याद रखें (Remember Signature)</span>
+            </label>
+            <button type="button" class="btn-ghost btn-danger-ghost" id="clearUploadedSigBtn" hidden>Remove Uploaded Signature</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RIGHT COLUMN: LIVE PREVIEW & DOWNLOAD -->
+    <section class="preview-col" aria-label="Live Declaration Preview">
+      <div class="export-bar no-print">
+        <div class="export-left">
+          <span class="preview-label">Live Preview</span>
+          <select id="jpgSizeMode" class="mini-select" title="JPG file size preset">
+            <option value="auto">Standard JPG (Crisp)</option>
+            <option value="100kb">Compact JPG (&le; 100 KB)</option>
+            <option value="200kb">Medium JPG (&le; 200 KB)</option>
+          </select>
+        </div>
+        <div class="export-actions">
+          <button type="button" class="btn btn-success" id="downloadJpgBtn">⬇️ Download JPG</button>
+          <button type="button" class="btn btn-dark" id="printPdfBtn">🖨️ Print / PDF</button>
+        </div>
+      </div>
+      <div class="status-banner no-print" id="exportStatus" role="status" aria-live="polite"></div>
+
+      <div class="sheet-stage">
+        <article class="declaration-sheet" id="declarationSheet">
+          <h2 class="decl-title">स्वप्रमाणित घोषणा - पत्र</h2>
+          <p class="decl-subtitle" id="p_certHeader">आय/जाति/निवास प्रमाण - पत्र हेतु</p>
+
+          <p class="decl-body">
+            मैं <span class="blank ink-text" id="p_name"></span>
+            <span id="p_relation">पुत्र/पुत्री पति</span> श्री
+            <span class="blank ink-text" id="p_fname"></span>
+            माता श्रीमती <span class="blank ink-text" id="p_mname"></span>
+            जन्म तिथि <span class="blank ink-text" id="p_dob"></span>
+            व्यवसाय <span class="blank ink-text" id="p_business"></span>
+            जन्म स्थान <span class="blank ink-text" id="p_placeofbirth"></span>
+            जाति <span class="blank ink-text" id="p_cast"></span>
+            उपजाति <span class="blank ink-text" id="p_subcast"></span>
+            निवास <span class="blank ink-text" id="p_niwas"></span>
+            थाना <span class="blank ink-text" id="p_thana"></span>
+            तहसील <span class="blank ink-text" id="p_tehsil"></span>
+            जिला <span class="blank ink-text" id="p_district"></span>
+            घोषणा करता/करती हूँ कि आवेदन पत्र में दिये गये विवरण तथ्य एवं मेरी जानकारी विश्वास में शुद्ध एवं सत्य है,
+            मैं मिथ्या विवरण/तथ्यों को देने के परिणामों से भलीभांति अवगत हूँ! यदि आवेदन पत्र में दिए गये कोई
+            विवरण/तथ्य मिथ्या पाए जाते हैं, तो मेरे विरुद्ध भा.द.वि. 1860 की धारा 199 व 200 एवं प्रभावी किसी अन्य विधि
+            के अंतर्गत अभियोजन एवं दण्ड के लिए स्वयं उत्तरदायी होऊंगा/होऊंगी।
+          </p>
+
+          <div class="decl-footer">
+            <div class="decl-meta">
+              <div class="meta-row">
+                <span>स्थान</span>
+                <span class="blank ink-text" id="p_address"></span>
+              </div>
+              <div class="meta-row">
+                <span>दिनांक</span>
+                <span class="blank ink-text" id="p_date"></span>
+              </div>
+            </div>
+
+            <div class="decl-sign-box">
+              <div class="sign-heading">आवेदक के हस्ताक्षर</div>
+              <div class="sign-img-slot">
+                <img id="previewSignImg" alt="Applicant Signature" hidden>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <script src="./lib/parser.js"></script>
+  <script src="./lib/vendor/signature_pad.umd.min.js"></script>
+  <script src="./lib/vendor/html2canvas.min.js"></script>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
