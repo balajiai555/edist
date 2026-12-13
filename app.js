@@ -338,6 +338,22 @@ async function handleUploadedFile(file) {
   }
 }
 
+function applyDemoData({ showStatusBanner = false } = {}) {
+  for (const key of FIELD_KEYS) {
+    const input = getInputByKey(key);
+    if (input) {
+      input.value = DEMO_DATA[key] || "";
+      setFieldHighlight(input, false);
+    }
+  }
+  relationSelect.value = DEMO_DATA.relation;
+  dateInput.value = formatTodayDdMmYyyy();
+  placeSwapWrap.hidden = true;
+  syncAllToPreview();
+  if (showStatusBanner) {
+    setStatus(uploadStatus, "ℹ️ Demo डेटा भरा गया है — अपना असली फॉर्म अपलोड करने पर यह अपने-आप बदल जाएगा।", "info");
+  }
+}
 // Export JPG with optional size budget (<= 100 KB / <= 200 KB)
 function canvasToJpegBlob(canvas, quality) {
   return new Promise((resolve) => {
@@ -561,18 +577,7 @@ function wireEvents() {
 
   // Demo & Reset
   demoBtn.addEventListener("click", () => {
-    for (const key of FIELD_KEYS) {
-      const input = getInputByKey(key);
-      if (input) {
-        input.value = DEMO_DATA[key] || "";
-        setFieldHighlight(input, false);
-      }
-    }
-    relationSelect.value = DEMO_DATA.relation;
-    dateInput.value = formatTodayDdMmYyyy();
-    placeSwapWrap.hidden = true;
-    syncAllToPreview();
-    setStatus(uploadStatus, "ℹ️ Demo डेटा भरा गया है — अब हस्ताक्षर करके जांच सकते हैं।", "info");
+    applyDemoData({ showStatusBanner: true });
   });
 
   clearAllBtn.addEventListener("click", () => {
@@ -659,4 +664,4 @@ function wireEvents() {
 
 initSignaturePad();
 wireEvents();
-syncAllToPreview();
+applyDemoData({ showStatusBanner: false });
